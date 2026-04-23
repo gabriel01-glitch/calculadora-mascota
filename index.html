@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de calidad de vida para mascotas</title>
+  <style>
+    :root {
+      --bg: #f5efe7;
+      --panel: #fff9f6;
+      --rose: #ab6663;
+      --rose-soft: #f3e2e2;
+      --green: #dbe8d9;
+      --green-text: #48633a;
+      --yellow: #f2d6a6;
+      --yellow-text: #8a5a20;
+      --pink: #efcfd3;
+      --pink-text: #8c4b59;
+      --line: #eadfd6;
+      --text: #4b403d;
+      --shadow: 0 10px 30px rgba(94, 76, 67, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--panel);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      border: 1px solid #f0e6dd;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      text-align: center;
+      color: var(--rose);
+      line-height: 1.1;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+    }
+
+    .intro {
+      background: var(--rose-soft);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meta input {
+      width: 100%;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 1rem;
+      background: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--green);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #d4e1d2;
+    }
+
+    .card h2 {
+      margin: 0;
+      color: var(--green-text);
+      font-size: 1.16rem;
+    }
+
+    .question {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 14px;
+      padding: 6px;
+    }
+
+    .stepper button {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: white;
+      color: var(--rose);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+    }
+
+    .stepper input {
+      width: 52px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bonus {
+      margin-top: 12px;
+      background: var(--rose-soft);
+      border: 1px solid #edd5d7;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .bonus h2 {
+      margin: 0;
+      color: var(--rose);
+      font-size: 1.16rem;
+    }
+
+    .bonus p {
+      margin: 8px 0 10px;
+    }
+
+    .summary {
+      margin-top: 14px;
+      background: #f7f0e8;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sum-box {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--rose);
+      background: white;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: 2px solid var(--line);
+      min-width: 100px;
+      text-align: center;
+    }
+
+    .result {
+      margin-top: 12px;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .good { background: var(--green); color: var(--green-text); }
+    .mid { background: var(--yellow); color: var(--yellow-text); }
+    .low { background: var(--pink); color: var(--pink-text); }
+
+    .notes {
+      margin-top: 14px;
+      background: var(--rose-soft);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--rose);
+      color: white;
+    }
+
+    .secondary {
+      background: white;
+      color: var(--text);
+      border: 2px solid var(--line);
+    }
+
+    .small {
+      font-size: 0.92rem;
+      opacity: 0.85;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      .grid, .meta { grid-template-columns: 1fr; }
+      .app { padding: 14px; }
+      .sum-line { align-items: stretch; }
+      .sum-box { width: 100%; }
+    }
+
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Cómo saber si es momento<br>de decir adiós con amor 🕊️</h1>
+
+    <div class="intro">
+      Cada noche, con calma y cariño, dale a tu mascota un puntito <strong>del 0 al 10</strong> en cada cosa.
+    </div>
+
+    <div class="meta">
+      <input id="petName" type="text" placeholder="Nombre de la mascota" />
+      <input id="dateField" type="date" />
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>💛 Dolor</h2>
+        <p class="question">¿Está tranquila, sin dolor?</p>
+        <div class="score-row">
+          <span>Puntos</span>
+          <div class="stepper">
+            <button onclick="change('dolor', -1)">−</button>
+            <input id="dolor" type="number" min="0" max="10" value="0" oninput="sanitize(this); updateTotal();" />
+            <button onclick="change('dolor', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🍗 Comida</h2>
+        <p class="question">¿Come con gusto?</p>
+        <div class="score-row">
+          <span>Puntos</span>
+          <div class="stepper">
+            <button onclick="change('comida', -1)">−</button>
+            <input id="comida" type="number" min="0" max="10" value="0" oninput="sanitize(this); updateTotal();" />
+            <button onclick="change('comida', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💧 Agua</h2>
+        <p class="question">¿Toma agua bien?</p>
+        <div class="score-row">
+          <span>Puntos</span>
+          <div class="stepper">
+            <button onclick="change('agua', -1)">−</button>
+            <input id="agua" type="number" min="0" max="10" value="0" oninput="sanitize(this); updateTotal();" />
+            <button onclick="change('agua', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🛁 Limpieza</h2>
+        <p class="question">¿Está limpia y cómoda?</p>
+        <div class="score-row">
+          <span>Puntos</span>
+          <div class="stepper">
+            <button onclick="change('limpieza', -1)">−</button>
+            <input id="limpieza" type="number" min="0" max="10" value="0" oninput="sanitize(this); updateTotal();" />
+            <button onclick="change('limpieza', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>😊 Alegría</h2>
+        <p class="question">¿Se pone feliz contigo?</p>
+        <div class="score-row">
+          <span>Puntos</span>
+          <div class="stepper">
+            <button onclick="change('alegria', -1)">−</button>
+            <input id="alegria" type="number" min="0" max="10" value="0" oninput="sanitize(this); updateTotal();" />
+            <button onclick="change('alegria', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🐾 Movimiento</h2>
+        <p class="question">¿Puede moverse o caminar?</p>
+        <div class="score-row">
+          <span>Puntos</span>
+          <div class="stepper">
+            <button onclick="change('movimiento', -1)">−</button>
+            <input id="movimiento" type="number" min="0" max="10" value="0" oninput="sanitize(this); updateTotal();" />
+            <button onclick="change('movimiento', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bonus">
+      <h2>☀️ Más días buenos que malos</h2>
+      <p>¿Disfruta la vida?</p>
+      <div class="score-row">
+        <span>Puntos</span>
+        <div class="stepper">
+          <button onclick="change('diasBuenos', -1)">−</button>
+          <input id="diasBuenos" type="number" min="0" max="10" value="0" oninput="sanitize(this); updateTotal();" />
+          <button onclick="change('diasBuenos', 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="sum-line">
+        <div>
+          <div><strong>Suma total</strong></div>
+          <div>Máximo posible: <strong>70</strong></div>
+        </div>
+        <div class="sum-box" id="total">0</div>
+      </div>
+      <div id="result" class="result low">Menos de 25 🕊️ Si dura varios días, habla con el veterinario sobre una despedida con mucho amor.</div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" onclick="resetForm()">Reiniciar</button>
+      <button class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <div class="notes">
+      📝 Anota los puntos cada noche en un cuaderno. Es muy fácil.<br>
+      <strong>Tú decides con el corazón. 💗</strong>
+    </div>
+
+    <div class="small">
+      Esta herramienta es de apoyo y observación diaria. No sustituye la orientación de un veterinario.
+    </div>
+  </div>
+
+  <script>
+    const ids = ['dolor', 'comida', 'agua', 'limpieza', 'alegria', 'movimiento', 'diasBuenos'];
+
+    function sanitize(input) {
+      let value = parseInt(input.value, 10);
+      if (isNaN(value)) value = 0;
+      if (value < 0) value = 0;
+      if (value > 10) value = 10;
+      input.value = value;
+    }
+
+    function change(id, delta) {
+      const el = document.getElementById(id);
+      let value = parseInt(el.value || 0, 10);
+      if (isNaN(value)) value = 0;
+      value += delta;
+      if (value < 0) value = 0;
+      if (value > 10) value = 10;
+      el.value = value;
+      updateTotal();
+    }
+
+    function updateTotal() {
+      let total = 0;
+      ids.forEach(id => {
+        const val = parseInt(document.getElementById(id).value || 0, 10);
+        total += isNaN(val) ? 0 : val;
+      });
+
+      document.getElementById('total').textContent = total;
+      const result = document.getElementById('result');
+
+      if (total > 35) {
+        result.className = 'result good';
+        result.textContent = 'Más de 35 ❤️ Sigue adelante, aún hay buenos días.';
+      } else if (total >= 25) {
+        result.className = 'result mid';
+        result.textContent = '25 a 35 🤎 Necesita más ayuda ya. Cuídala de cerca.';
+      } else {
+        result.className = 'result low';
+        result.textContent = 'Menos de 25 🕊️ Si dura varios días, habla con el veterinario sobre una despedida con mucho amor.';
+      }
+    }
+
+    function resetForm() {
+      ids.forEach(id => document.getElementById(id).value = 0);
+      document.getElementById('petName').value = '';
+      document.getElementById('dateField').value = '';
+      updateTotal();
+    }
+
+    updateTotal();
+  </script>
+</body>
+</html>
